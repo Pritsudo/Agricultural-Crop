@@ -12,7 +12,6 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY __init__.py ./
 COPY models.py ./
 COPY client.py ./
-COPY .env ./
 COPY inference.py ./
 COPY openenv.yaml ./
 COPY README.md ./
