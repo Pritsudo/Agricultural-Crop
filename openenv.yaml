@@ -1,0 +1,90 @@
+name: crop-advisory-env
+version: 1.0.0
+description: >
+  An OpenEnv-style agricultural decision environment where an agent manages
+  irrigation, fertilization, pest control, and harvest timing across a crop
+  season under stochastic weather, soil, pest, and market dynamics.
+entrypoint: server.app:app
+type: http
+spec_version: "1.0"
+
+metadata:
+  domain: agriculture
+  category: sequential-decision-making
+  modality: structured-state structured-action
+  step_unit: day
+  horizon_type: finite
+  stochastic: true
+  real_world_relevance: high
+
+repository:
+  entrypoint: server.app:app
+  client: client.py
+  models: models.py
+  environment: server/environment.py
+  dockerfile: Dockerfile
+  requirements: requirements.txt
+  readme: README.md
+
+tags:
+  - agriculture
+  - crop-management
+  - precision-agriculture
+  - real-world
+  - multi-step
+  - stochastic
+  - long-horizon
+
+tasks:
+  - id: irrigation_only
+    name: irrigation-only
+    display_name: "Irrigation Only"
+    difficulty: easy
+    max_steps: 30
+    description: Manage single-crop irrigation across 30 days.
+  - id: multi_stress_management
+    name: multi-stress-management
+    display_name: "Multi-Stress Management"
+    difficulty: medium
+    max_steps: 60
+    description: Handle drought, nutrient deficiency, and pest pressure.
+  - id: full_season_optimization
+    name: full-season-optimization
+    display_name: "Full Season Optimization"
+    difficulty: hard
+    max_steps: 120
+    description: Optimize the full season with budget, water, and market timing constraints.
+
+episode:
+  max_steps: 120
+  step_unit: day
+
+reward:
+  range: [0.0, 1.0]
+  type: dense
+  objective: maximize agronomic performance, resource efficiency, and economic timing
+
+action_space:
+  type: structured
+  actions:
+    - wait
+    - irrigate
+    - fertilize_N
+    - fertilize_P
+    - fertilize_K
+    - apply_pesticide
+    - apply_fungicide
+    - mulch
+    - soil_test
+    - harvest
+
+observation_space:
+  type: structured
+  components:
+    - episode_metadata
+    - weather_and_forecast
+    - soil_state
+    - crop_state
+    - pest_state
+    - economics
+    - available_actions
